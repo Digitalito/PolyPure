@@ -8,13 +8,17 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-and-build-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sync-and-build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout offline-clean
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: offline-clean
           fetch-depth: 0
@@ -28,22 +32,27 @@ jobs:
         run: |
           git remote add upstream https://github.com/Polyfrost/PolyPlus.git || git remote set-url upstream https://github.com/Polyfrost/PolyPlus.git
           git fetch upstream main
-          git push origin refs/remotes/upstream/main:refs/heads/main
+          # Se evita --force para no sobrescribir commits locales si origin/main divergió de upstream/main.
+          if ! git push origin refs/remotes/upstream/main:refs/heads/main; then
+            echo "::error::No se pudo sincronizar main con upstream/main (posible divergencia con commits locales en origin/main). Resuélvelo manualmente para no sobrescribir historial."
+            exit 1
+          fi
 
       - name: Merge upstream/main into offline-clean
         run: |
           if ! git merge --no-edit upstream/main; then
-            echo "::error::Conflicto al hacer merge de upstream/main en offline-clean. Se abortó el merge sin subir cambios rotos; resuelve los conflictos manualmente."
+            echo "::error::Conflicto al hacer merge de upstream/main en offline-clean. Se abortó el merge sin hacer push; resuelve los conflictos localmente."
             git merge --abort || true
             exit 1
           fi
           git push origin offline-clean
 
       - name: Set up Adoptium JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '25'
+          cache: 'gradle'
 
       - name: Build 26.4-fabric JAR
         run: |
@@ -51,8 +60,11 @@ jobs:
           ./gradlew :26.4-fabric:assemble --no-daemon
 
       - name: Upload JAR artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: PolyPure-26.4-fabric
-          path: versions/26.4-fabric/build/libs/*.jar
+          path: |
+            versions/26.4-fabric/build/libs/*.jar
+            !versions/26.4-fabric/build/libs/*-sources.jar
+            !versions/26.4-fabric/build/libs/*-dev.jar
           if-no-files-found: error
