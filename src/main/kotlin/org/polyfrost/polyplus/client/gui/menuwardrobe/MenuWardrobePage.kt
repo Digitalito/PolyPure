@@ -157,7 +157,7 @@ private fun WardrobeContent(online: Boolean, onBack: () -> Unit, onMarketplace: 
     var selection by remember { mutableStateOf<WardrobeSelection?>(null) }
     var wheelSlot by remember { mutableStateOf<Int?>(null) }
     var historyKey by remember { mutableIntStateOf(0) }
-    var consentCard by remember { mutableStateOf(true) }
+    var consentCard by remember { mutableStateOf(false) }
     var auraColor by remember { mutableStateOf(CosmeticCatalog.getParticleColor(ClientPlatform.localPlayerUuid())) }
     var liveScene by remember { mutableStateOf(LobbyScene.showing()) }
     val store = remember { WardrobeStoreData() }

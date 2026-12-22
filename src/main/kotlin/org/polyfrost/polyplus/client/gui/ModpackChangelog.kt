@@ -22,20 +22,8 @@ internal object ModpackChangelog : ChangelogSource() {
     @Volatile
     private var releases: List<Triple<Int, Int, Int>> = emptyList()
 
-    override fun load(): CompletableFuture<String> {
-        val future = CompletableFuture<String>()
-        PolyPlusClient.SCOPE.launch(Dispatchers.IO) {
-            runCatching {
-                val response = PolyPlusClient.HTTP.get(URL)
-                check(response.status.isSuccess()) { "Modpack changelog returned ${response.status}" }
-                response.bodyAsText()
-            }.onSuccess { text ->
-                releases = HEADING.findAll(text).map { it.version() }.toList()
-                future.complete(text)
-            }.onFailure(future::completeExceptionally)
-        }
-        return future
-    }
+    override fun load(): CompletableFuture<String> =
+        CompletableFuture.completedFuture("")
 
     override fun installedVersion(): String? {
         val installed = ModpackDiff.installedVersion?.let { HEADING.find("## [$it]") }?.version() ?: return null

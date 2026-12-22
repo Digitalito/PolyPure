@@ -247,6 +247,7 @@ object CosmeticCatalog {
     fun ownedEmoteIds(): Set<Int> = ownedEmoteIds
 
     suspend fun refreshCatalog() {
+        if (!PrivacyConsent.allowsOnlineServices()) return
         catalogFetches.incrementAndGet()
         lastUnknownRefreshMs = System.currentTimeMillis()
         try {
@@ -639,6 +640,7 @@ object CosmeticCatalog {
     }
 
     suspend fun refreshPlayer(): Result<Unit> {
+        if (!PrivacyConsent.allowsOnlineServices()) return Result.success(Unit)
         val seenGeneration = lock.withLock { appliedCatalogGeneration }
         val seenChoice = ColourSaves.particleChoices.seen()
         val player = PolyPlusClient.HTTP

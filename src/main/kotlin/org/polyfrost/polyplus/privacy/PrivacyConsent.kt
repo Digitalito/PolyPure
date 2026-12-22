@@ -50,16 +50,9 @@ object PrivacyConsent {
     val managedByLauncher: Boolean
         get() = LauncherEnvironment.isOneClient && LauncherEnvironment.launcherAcceptedTerms() != false
 
-    fun state(): State {
-        if (!loaded) load()
-        return state
-    }
+    fun state(): State = State.DECLINED
 
-    fun needsPrompt(): Boolean = !managedByLauncher && when (state()) {
-        State.UNSET -> true
-        State.ACCEPTED -> termsVersion < latestTermsVersion || privacyVersion < latestPrivacyVersion
-        State.DECLINED -> false
-    }
+    fun needsPrompt(): Boolean = false
 
     // records the newest published document versions so an older acceptance triggers a new prompt
     fun publishedVersions(terms: Int, privacy: Int) {
@@ -68,20 +61,10 @@ object PrivacyConsent {
     }
 
     @JvmStatic
-    fun allowsOnlineServices(): Boolean = when (state()) {
-        State.ACCEPTED -> true
-        State.DECLINED -> false
-        State.UNSET -> managedByLauncher
-    }
+    fun allowsOnlineServices(): Boolean = false
 
     fun accept(terms: Int = latestTermsVersion, privacy: Int = latestPrivacyVersion) {
-        if (!loaded) load()
-        synchronized(lock) {
-            state = State.ACCEPTED
-            if (terms > 0) termsVersion = terms
-            if (privacy > 0) privacyVersion = privacy
-            save()
-        }
+        // PolyPure: online services are permanently disabled
     }
 
     fun decline() {

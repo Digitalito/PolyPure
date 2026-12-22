@@ -55,9 +55,8 @@ object ModpackDiff {
     private data class Match(val slug: String, val pack: String, val version: String, val diff: Diff)
 
     fun logAsync() {
-        PolyPlusClient.SCOPE.launch(Dispatchers.IO) {
-            runSuspendCatching { log() }.onFailure { logger.warn("Failed to compare mods against the OneClient modpack", it) }
-        }
+        // PolyPure: disabled external Modrinth API check on startup
+        return
     }
 
     fun diff(pack: Map<String, String>, loaded: Map<String, String>): Diff = Diff(

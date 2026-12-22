@@ -55,6 +55,7 @@ object SocialOverlay {
     }
 
     fun toggle() {
+        if (!PrivacyConsent.allowsOnlineServices()) return
         val mc = Minecraft.getInstance()
         //? if >= 26.2 {
         val current = mc.gui.screen()
@@ -74,6 +75,7 @@ object SocialOverlay {
 
     /** Explicit open, e.g. from a button - always allowed regardless of the current screen. */
     fun open(from: Screen? = currentScreen()) {
+        if (!PrivacyConsent.allowsOnlineServices()) return
         val mc = Minecraft.getInstance()
         //? if > 1.8.9 {
         mc.gameMode?.stopDestroyBlock()

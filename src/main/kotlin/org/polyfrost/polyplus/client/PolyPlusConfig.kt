@@ -103,14 +103,14 @@ object PolyPlusConfig : Config("${PolyPlusConstants.ID}.json", "${PolyPlusConsta
         title = "Share Performance Stats",
         description = "Send your in-game FPS stats, the server you play on, basic hardware info (CPU, GPU, RAM), screen resolution, video settings, installed mods and, while you are AFK, a short spark profile to OneClient so performance regressions get caught and fixed.",
     )
-    var performanceTelemetry = true
+    var performanceTelemetry = false
 
     @JvmStatic
     @Switch(
         title = "Problematic Mod Warnings",
         description = "Warn on startup when an installed mod is on OneClient's list of mods known to cause crashes or conflicts.",
     )
-    var badModWarnings = true
+    var badModWarnings = false
 
     @JvmStatic
     @Switch(
@@ -683,7 +683,7 @@ object PolyPlusConfig : Config("${PolyPlusConstants.ID}.json", "${PolyPlusConsta
         description = "Required for crash reports and Polyfrost's online features, like cosmetics and the client indicator. Minecraft multiplayer still works without it.",
         category = "Privacy",
     )
-    var acceptedLegalTerms = true
+    var acceptedLegalTerms = false
 
     @Keybind(
         title = "Socials Menu",
@@ -805,6 +805,9 @@ object PolyPlusConfig : Config("${PolyPlusConstants.ID}.json", "${PolyPlusConsta
 
     init {
         hideIf("apiUrl") { !PolyPlusConstants.IS_DEV_ENV }
+        for (option in listOf("acceptedLegalTerms", "performanceTelemetry", "badModWarnings", "socialsMenuKeybind")) {
+            hideIf(option) { true }
+        }
 
         for (option in listOf("watermarkPosition", "watermarkScale", "watermarkAccentColor")) {
             hideIf(option) { !watermarkEnabled }

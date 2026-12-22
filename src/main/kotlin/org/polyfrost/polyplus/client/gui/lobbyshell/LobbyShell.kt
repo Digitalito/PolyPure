@@ -75,9 +75,8 @@ internal enum class LobbyPage(val frosted: Boolean) {
     val hidden: Boolean
         get() = when (this) {
             Wardrobe -> PolyPlusMainMenuConfig.hideMainMenuCosmetics
-            Social -> PolyPlusMainMenuConfig.hideMainMenuSocial
+            Marketplace, Social, News, Events -> true
             Replays -> !ReplayLibrary.enabled
-            Events -> EventsRepository.running().isEmpty()
             else -> false
         }
 }

@@ -310,8 +310,7 @@ private fun BundleRow(item: CosmeticUiItem, modifier: Modifier) {
 internal fun CapesOnlyPanel(onTurnOn: () -> Unit, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         PanelTitle("Minecraft capes only")
-        Text("Cosmetics and outfits need online services. Your Minecraft capes still work.", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body)
-        TextButton(text = "Turn on online services", onClick = onTurnOn, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary, size = ControlSize.Large)
+        Text("Offline mode: online cosmetics and store are disabled. Your local Minecraft capes still work.", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body)
     }
 }
 

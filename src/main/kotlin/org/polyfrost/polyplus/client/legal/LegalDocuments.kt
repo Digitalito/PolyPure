@@ -55,17 +55,8 @@ object LegalDocuments {
         get() = File(FabricLoader.getInstance().gameDir.toFile(), "polyplus/terms.json")
 
     suspend fun load(): Result<LegalDocument> {
-        val remote = runSuspendCatching {
-            val body = client.get(DOCUMENT_URL).bodyAsText()
-            val document = PolyPlusClient.JSON.decodeFromString(LegalDocument.serializer(), body)
-            require(document.terms.isNotBlank()) { "Terms document has no body" }
-            cache(body)
-            document
-        }
-        remote.onFailure { LOGGER.warn("Could not fetch the Terms of Service document; trying the cache", it) }
-        return remote.recoverCatching { error ->
-            cached() ?: throw error
-        }.onSuccess { PrivacyConsent.publishedVersions(it.version, it.resolvedPrivacyVersion) }
+        return cached()?.let { Result.success(it) }
+            ?: Result.failure(IllegalStateException("Online legal document fetch is disabled in PolyPure"))
     }
 
     private fun cache(body: String) {
