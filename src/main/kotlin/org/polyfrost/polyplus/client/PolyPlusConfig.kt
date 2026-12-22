@@ -337,7 +337,7 @@ object PolyPlusConfig : Config("${PolyPlusConstants.ID}.json", "${PolyPlusConsta
         category = "Multiplayer",
     )
     @Volatile
-    var sponsoredServers = true
+    var sponsoredServers = false
 
     @JvmStatic
     @Switch(
@@ -701,7 +701,7 @@ object PolyPlusConfig : Config("${PolyPlusConstants.ID}.json", "${PolyPlusConsta
         description = "Send crashes and errors, with your installed mods and basic system info, to Polyfrost through Sentry so they can be fixed.",
         category = "Privacy",
     )
-    var crashReports = true
+    var crashReports = false
 
     @Keybind(
         title = "Socials Menu",
@@ -823,7 +823,7 @@ object PolyPlusConfig : Config("${PolyPlusConstants.ID}.json", "${PolyPlusConsta
 
     init {
         hideIf("apiUrl") { !PolyPlusConstants.IS_DEV_ENV }
-        for (option in listOf("acceptedLegalTerms", "performanceTelemetry", "badModWarnings", "socialsMenuKeybind")) {
+        for (option in listOf("acceptedLegalTerms", "performanceTelemetry", "badModWarnings", "socialsMenuKeybind", "sponsoredServers", "crashReports")) {
             hideIf(option) { true }
         }
 
