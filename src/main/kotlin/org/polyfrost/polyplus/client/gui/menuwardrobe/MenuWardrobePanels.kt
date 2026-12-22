@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.menuwardrobe
 
+import org.polyfrost.polyplus.client.gui.tr
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import org.polyfrost.design.ui.components.ControlSize
 import org.polyfrost.design.ui.components.ControlStyle
@@ -206,7 +208,7 @@ private fun SlotRow(slot: RailSlot, active: Boolean, requester: FocusRequester, 
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(slot.type.displayName, color = SelectionDefaults.itemContentColor(active), style = theme.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text(name ?: "Empty", color = SelectionDefaults.itemSecondaryColor(active), style = theme.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(name ?: tr("polyplus.wardrobe.empty", "Empty"), color = SelectionDefaults.itemSecondaryColor(active), style = theme.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
     }
 }
@@ -309,8 +311,8 @@ private fun BundleRow(item: CosmeticUiItem, modifier: Modifier) {
 @Composable
 internal fun CapesOnlyPanel(onTurnOn: () -> Unit, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        PanelTitle("Minecraft capes only")
-        Text("Offline mode: online cosmetics and store are disabled. Your local Minecraft capes still work.", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body)
+        PanelTitle(tr("polyplus.wardrobe.capesOnly.title", "Minecraft capes only"))
+        Text(tr("polyplus.wardrobe.capesOnly.offline", "Offline mode: online cosmetics and store are disabled. Your local Minecraft capes still work."), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body)
     }
 }
 
@@ -322,6 +324,6 @@ internal fun OutfitPanel(onStatus: (String) -> Unit, modifier: Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.weight(1f)) { OutfitSwitcher(onStatus) }
-        TextButton(text = "Save this look", onClick = { createOutfitFromCurrent(onStatus) }, modifier = Modifier, size = ControlSize.Large)
+        TextButton(text = tr("polyplus.wardrobe.saveLook", "Save this look"), onClick = { createOutfitFromCurrent(onStatus) }, modifier = Modifier, size = ControlSize.Large)
     }
 }

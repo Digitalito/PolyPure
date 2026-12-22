@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.gui.tr
+
 import org.polyfrost.design.ui.components.ControlSize
 import org.polyfrost.polyplus.client.gui.KitDangerColor
 import org.polyfrost.design.ui.components.ScrollContainer
@@ -270,7 +272,7 @@ private fun FolderNameDialog(
             },
         )
         DialogButtons {
-            TextButton(text = "Cancel", onClick = onDismiss, size = ControlSize.Large)
+            TextButton(text = tr("polyplus.ui.cancel", "Cancel"), onClick = onDismiss, size = ControlSize.Large)
             TextButton(text = confirmLabel, onClick = ::confirm, size = ControlSize.Large, style = ControlStyle.Primary, enabled = name.isNotBlank())
         }
     }
@@ -299,18 +301,18 @@ private fun FriendsPanel(friends: List<OnlineFriend>, availability: SocialAvaila
         return
     }
     Column(modifier.panel().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        PanelTitle("Friends")
+        PanelTitle(tr("polyplus.multiplayer.friends", "Friends"))
         val body = Modifier.fillMaxWidth().weight(1f)
         when (availability) {
             SocialAvailability.Declined -> {
                 EmptyState("Online services are off", body, "Turn them on to see which friends are online.") {
-                    TextButton(text = "Turn on", onClick = { consenting = true }, size = ControlSize.Large, style = ControlStyle.Primary)
+                    TextButton(text = tr("polyplus.multiplayer.turnOn", "Turn on"), onClick = { consenting = true }, size = ControlSize.Large, style = ControlStyle.Primary)
                 }
                 return@Column
             }
             SocialAvailability.SignedOut -> {
                 EmptyState(
-                    if (signInPaused) I18n.get("polyplus.signIn.limited.title") else "Not signed in",
+                    if (signInPaused) I18n.get("polyplus.signIn.limited.title") else tr("polyplus.multiplayer.notSignedIn", "Not signed in"),
                     body,
                     if (signInPaused) I18n.get("polyplus.signIn.limited") else "Friends need a signed-in Minecraft account and a connection to OneClient.",
                 ) {
@@ -927,11 +929,11 @@ private fun DirectConnectDialog(lobby: LobbyShell, onDismiss: () -> Unit) {
             focusRequester = focus,
             onSubmit = ::connect,
         )
-        if (invalid) Text("Invalid address", color = SocialDangerText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        if (invalid) Text(tr("polyplus.multiplayer.invalidAddress", "Invalid address"), color = SocialDangerText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         ServerPreviewCard(target.ifEmpty { "Server address" }, valid, probe, Modifier.fillMaxWidth().height(DirectPreviewHeight))
         DialogButtons {
-            TextButton(text = "Cancel", onClick = onDismiss, size = ControlSize.Large)
-            TextButton(text = "Connect", onClick = ::connect, size = ControlSize.Large, style = ControlStyle.Primary, enabled = address.isNotBlank())
+            TextButton(text = tr("polyplus.ui.cancel", "Cancel"), onClick = onDismiss, size = ControlSize.Large)
+            TextButton(text = tr("polyplus.multiplayer.connect", "Connect"), onClick = ::connect, size = ControlSize.Large, style = ControlStyle.Primary, enabled = address.isNotBlank())
         }
     }
 }

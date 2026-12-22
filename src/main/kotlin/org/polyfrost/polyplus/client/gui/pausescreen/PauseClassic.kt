@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.pausescreen
 
+import org.polyfrost.polyplus.client.gui.tr
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
@@ -217,15 +219,15 @@ private fun ClassicExtras(screen: OneClientPauseScreen, layout: ClassicLayout) {
     val hostInGrid = !worldInGrid && !screen.canWorldOptions
     Row(Modifier.wrapContentWidth(unbounded = true).blockPointer(), horizontalArrangement = Arrangement.spacedBy(CLASSIC_GAP), verticalAlignment = Alignment.CenterVertically) {
         if (screen.online) {
-            ExtraButton(asset("message-chat-circle"), "Social", badge = socialDotLabel(groups.any { it.unread }, invites.isNotEmpty()), onClick = screen::openSocial)
+            ExtraButton(asset("message-chat-circle"), tr("polyplus.pause.tab.social", "Social"), badge = socialDotLabel(groups.any { it.unread }, invites.isNotEmpty()), onClick = screen::openSocial)
         }
-        ExtraButton(asset("diamond-01"), "Wardrobe", onClick = screen::openWardrobe)
-        if (screen.canWorldOptions && worldInGrid) ExtraButton(asset("globe-01"), "World options", onClick = screen::openWorldOptions)
-        if (screen.canHost && !hostInGrid) ExtraButton(asset("log-in-04"), "Host", onClick = screen::openHost)
+        ExtraButton(asset("diamond-01"), tr("polyplus.pause.tab.wardrobe", "Wardrobe"), onClick = screen::openWardrobe)
+        if (screen.canWorldOptions && worldInGrid) ExtraButton(asset("globe-01"), tr("polyplus.pause.worldOptions", "World options"), onClick = screen::openWorldOptions)
+        if (screen.canHost && !hostInGrid) ExtraButton(asset("log-in-04"), tr("polyplus.pause.host", "Host"), onClick = screen::openHost)
         if (layout.help.isNotEmpty()) {
-            ExtraButton("settings", "Mods", onClick = screen::openMods)
+            ExtraButton("settings", tr("polyplus.pause.mods", "Mods"), onClick = screen::openMods)
             Box(Modifier.focusRequester(rememberMoreTrigger(screen.moreOpen && !screen.moreLinked))) {
-                ExtraButton(asset("dots-vertical"), "More", active = screen.moreOpen) { toggleMore(screen) }
+                ExtraButton(asset("dots-vertical"), tr("polyplus.pause.more", "More"), active = screen.moreOpen) { toggleMore(screen) }
                 if (screen.moreOpen) MorePopup(screen, rememberToolAnchor(true), routes = true, game = false, hidden = layout.hidden)
             }
         }

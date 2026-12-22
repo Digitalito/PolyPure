@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.gui.tr
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -78,19 +80,19 @@ private val CardWidth = 340.dp
 
 internal class LobbyTour(online: Boolean) {
     private val stops = buildList {
-        add(TourStop(TourAnchor.Play, "Play from here", "Pick Singleplayer or Multiplayer, choose a world or server, then press Play. All opens the full list."))
+        add(TourStop(TourAnchor.Play, tr("polyplus.tour.play.title", "Play from here"), tr("polyplus.tour.play.text", "Pick Singleplayer or Multiplayer, choose a world or server, then press Play. All opens the full list.")))
         if (!LobbyPage.Wardrobe.hidden) {
             val text = if (online) {
-                "Try on cosmetics and outfits. Your character in the lobby wears them."
+                tr("polyplus.tour.wardrobe.text.online", "Try on cosmetics and outfits. Your character in the lobby wears them.")
             } else {
-                "See your character and switch Minecraft capes. Cosmetics need online services."
+                tr("polyplus.tour.wardrobe.text.offline", "See your character and switch Minecraft capes. Cosmetics need online services.")
             }
-            add(TourStop(TourAnchor.Wardrobe, "Wardrobe", text))
+            add(TourStop(TourAnchor.Wardrobe, tr("polyplus.tour.wardrobe.title", "Wardrobe"), text))
         }
         if (online && !LobbyPage.Social.hidden) {
-            add(TourStop(TourAnchor.Social, "Social", "Friends and messages live here. Click it or press Enter to open it from the lobby."))
+            add(TourStop(TourAnchor.Social, tr("polyplus.tour.social.title", "Social"), tr("polyplus.tour.social.text", "Friends and messages live here. Click it or press Enter to open it from the lobby.")))
         }
-        add(TourStop(TourAnchor.Tools, "Mods and settings", "Mod settings, Minecraft settings and the theme are up here. You can change anything you picked during setup."))
+        add(TourStop(TourAnchor.Tools, tr("polyplus.tour.tools.title", "Mods and settings"), tr("polyplus.tour.tools.text", "Mod settings, Minecraft settings and the theme are up here. You can change anything you picked during setup.")))
     }
 
     var index by mutableIntStateOf(0)
@@ -173,9 +175,9 @@ internal fun TourLayer(tour: LobbyTour, anchors: Map<TourAnchor, Rect>, onEnd: (
                 }
                 Text(tour.text(), Modifier, theme.mutedText, theme.typography.small)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(text = "Skip tour", onClick = onEnd, size = ControlSize.Large)
+                    TextButton(text = tr("polyplus.tour.skip", "Skip tour"), onClick = onEnd, size = ControlSize.Large)
                     Spacer(Modifier.weight(1f))
-                    TextButton(text = if (tour.last) "Done" else "Next", onClick = { if (!tour.next()) onEnd() }, modifier = Modifier.focusRequester(nextFocus), size = ControlSize.Large, style = ControlStyle.Primary)
+                    TextButton(text = if (tour.last) tr("polyplus.tour.done", "Done") else tr("polyplus.tour.next", "Next"), onClick = { if (!tour.next()) onEnd() }, modifier = Modifier.focusRequester(nextFocus), size = ControlSize.Large, style = ControlStyle.Primary)
                 }
             }
         }

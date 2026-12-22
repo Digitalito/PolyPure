@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.gui.tr
+
 import org.polyfrost.compose.host.LocalMaxDensity
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import org.polyfrost.compose.host.controller.focusWhenShown
@@ -204,11 +206,11 @@ private const val AVATAR_HOLD_MS = 250L
 private class LobbyTab(val label: String, val page: LobbyPage)
 
 private val TABS = listOf(
-    LobbyTab("Play", LobbyPage.Home),
-    LobbyTab("Wardrobe", LobbyPage.Wardrobe),
+    LobbyTab(tr("polyplus.lobby.tab.play", "Play"), LobbyPage.Home),
+    LobbyTab(tr("polyplus.lobby.tab.wardrobe", "Wardrobe"), LobbyPage.Wardrobe),
     LobbyTab("Marketplace", LobbyPage.Marketplace),
     LobbyTab("Social", LobbyPage.Social),
-    LobbyTab("Stats", LobbyPage.Stats),
+    LobbyTab(tr("polyplus.lobby.tab.stats", "Stats"), LobbyPage.Stats),
     LobbyTab("News", LobbyPage.News),
 )
 
@@ -770,8 +772,8 @@ private fun QuitConfirm(onQuit: () -> Unit, onCancel: () -> Unit) {
             if (today != null || lastPlace != null) QuitRecap(today, lastPlace)
             ToggleRow(label = "Don't ask again", checked = skipNextTime, onCheckedChange = { skipNextTime = it }, modifier = Modifier)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                TextButton(text = "Cancel", onClick = onCancel, modifier = Modifier.weight(1f), size = ControlSize.Large)
-                TextButton(text = "Quit", icon = QUIT_ICON, onClick = {
+                TextButton(text = tr("polyplus.ui.cancel", "Cancel"), onClick = onCancel, modifier = Modifier.weight(1f), size = ControlSize.Large)
+                TextButton(text = tr("polyplus.ui.quit", "Quit"), icon = QUIT_ICON, onClick = {
                     if (skipNextTime) {
                         PolyPlusLobbyConfig.quitWithoutConfirmation = true
                         PolyPlusLobbyConfig.save()
@@ -1098,7 +1100,7 @@ private fun SceneTag(label: LobbyScene.Label, lobby: LobbyShell, modifier: Modif
                 Text(if (label.isLocal) ClientPlatform.localPlayerDisplayName() else label.name, style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 label.whereabouts?.let { Text(it, Modifier.widthIn(max = TAG_WHEREABOUTS_WIDTH.dp), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
             }
-            if (label.isLocal) Text("You", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            if (label.isLocal) Text(tr("polyplus.ui.you", "You"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             label.invite?.let { SceneTagInvite(it) }
         }
     }
